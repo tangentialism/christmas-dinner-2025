@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Eve Dinner Prep Timeline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1a4d2e 0%, #2d5f3f 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .target-time {
+            font-size: 1.3em;
+            color: #ffeb3b;
+            margin-top: 10px;
+        }
+
+        .current-time {
+            font-size: 1.5em;
+            margin-top: 10px;
+            color: #90ee90;
+        }
+
+        .timeline {
+            margin-top: 30px;
+        }
+
+        .task {
+            background: rgba(255, 255, 255, 0.15);
+            border-left: 5px solid #ffd700;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .task.completed {
+            opacity: 0.6;
+            border-left-color: #4caf50;
+            background: rgba(76, 175, 80, 0.2);
+        }
+
+        .task.active {
+            border-left-color: #ff4444;
+            box-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .task.fixed {
+            border-left-color: #9b59b6;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 68, 68, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(255, 68, 68, 0.8); }
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .task-time {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .task-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .task-duration {
+            background: rgba(255, 215, 0, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .task-content {
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .task-content ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .task-content li {
+            margin-bottom: 8px;
+        }
+
+        .timer-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+        }
+
+        .timer-display {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ffeb3b;
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #ffd700;
+            color: #1a4d2e;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #ffeb3b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .complete-btn {
+            background: #4caf50;
+            color: white;
+        }
+
+        .complete-btn:hover {
+            background: #66bb6a;
+        }
+
+        .dish-label {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .label-prime-rib { background: #e74c3c; }
+        .label-potatoes { background: #f39c12; }
+        .label-focaccia { background: #3498db; }
+        .label-green-beans { background: #27ae60; }
+        .label-prep { background: #9b59b6; }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .notes {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 3px solid #ffd700;
+        }
+
+        .alert {
+            background: rgba(255, 68, 68, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 3px solid #ff4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎄 Christmas Eve Dinner Timeline 🎄</h1>
+            
+            <div style="display: flex; gap: 20px; justify-content: center; align-items: center; margin: 20px 0; flex-wrap: wrap;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Cooking Start (After Tamales):</label>
+                    <input type="time" id="startTime" value="12:00" style="padding: 10px; font-size: 1.1em; border-radius: 5px; border: none; background: rgba(255,255,255,0.9); color: #1a4d2e; font-weight: 600;">
+                </div>
+                <button onclick="recalculateSchedule()" style="margin-top: 20px; padding: 12px 24px; font-size: 1.1em;">
+                    🔄 Update Schedule
+                </button>
+            </div>
+            
+            <div class="target-time">You'll be eating at <span id="displayFinishTime">5:30 PM</span></div>
+            <div class="target-time" style="font-size: 1.1em; color: #90ee90;">Start cooking at <span id="displayStartTime">12:00 PM</span></div>
+            <div class="current-time" id="currentTime"></div>
+            <div class="alert" style="margin: 15px auto; max-width: 700px; font-size: 0.95em;">
+                💡 <strong>How it works:</strong> Early prep at 9 AM, tamale pickup at 10:30 AM (fixed times). When you return, update "Cooking Start" to your actual arrival time, click Update Schedule, and everything adjusts automatically!
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </header>
+
+        <div class="timeline" id="timeline"></div>
+    </div>
+
+    <script>
+        // Fixed time tasks (always at these times, don't move)
+        const fixedTasks = [
+            {
+                fixedTime: "09:00",
+                title: "Early Morning Prep",
+                duration: "60 min",
+                dish: "prep",
+                instructions: `
+                    <ul>
+                        <li>Get all ingredients and equipment out</li>
+                        <li>Measure out spices and aromatics</li>
+                        <li>Prep vegetables for prime rib (chop carrots, celery, onion)</li>
+                        <li>Take prime rib out of fridge to come closer to room temp</li>
+                        <li>Set up your mandoline for potatoes</li>
+                        <li>Grate the Gruyère and Parmesan for later</li>
+                        <li>Trim green beans if desired</li>
+                    </ul>
+                    <div class="notes">💡 Get a head start while you have time before the tamale run!</div>
+                `,
+                timer: 0
+            },
+            {
+                fixedTime: "10:30",
+                title: "🫔 Leave for Tamale Pickup",
+                duration: "90 min",
+                dish: "prep",
+                instructions: `
+                    <ul>
+                        <li><strong>Leave now</strong> to pick up tamales</li>
+                        <li>Be there by 11:00 AM</li>
+                        <li>Return by noon-ish</li>
+                        <li><strong>When you return:</strong> Update "Cooking Start" time above to when you're home</li>
+                        <li>Click "Update Schedule" and all cooking tasks will adjust!</li>
+                    </ul>
+                    <div class="alert">🚗 Fixed departure time - don't miss it!</div>
+                `,
+                timer: 0
+            }
+        ];
+
+        // Cooking tasks (calculated from when you return from tamales)
+        const cookingTaskTemplates = [
+            {
+                minutesFromStart: 0,
+                title: "Start Prime Rib Prep",
+                duration: "30 min",
+                dish: "prime-rib",
+                instructions: `
+                    <ul>
+                        <li><strong>Preheat oven to 250°F</strong></li>
+                        <li>Heat oil in Dutch oven, brown beef shins/oxtail and bones (15 min)</li>
+                        <li>Add vegetables (carrot, celery, onion) and brown (8 min)</li>
+                        <li>Add wine, bay leaves, thyme, parsley - reduce by half (10 min)</li>
+                        <li>Add chicken stock, reduce by half (10 min)</li>
+                    </ul>
+                `,
+                timer: 30
+            },
+            {
+                minutesFromStart: 30,
+                title: "Prime Rib in Oven",
+                duration: "4-5 hours",
+                dish: "prime-rib",
+                instructions: `
+                    <ul>
+                        <li>Arrange bones in roasting pan, pour vegetables over</li>
+                        <li>Place V-rack on top</li>
+                        <li>Season prime rib generously with salt and pepper</li>
+                        <li>Place on rack with fat cap up</li>
+                        <li><strong>Put in oven at 250°F</strong></li>
+                    </ul>
+                    <div class="alert">⏰ Set timer for 4 hours</div>
+                `,
+                timer: 240
+            },
+            {
+                minutesFromStart: 180,
+                title: "Prep Potato Gratin",
+                duration: "30 min",
+                dish: "potatoes",
+                instructions: `
+                    <ul>
+                        <li>Preheat oven to 325°F</li>
+                        <li>Rub garlic on baking dish, butter the dish</li>
+                        <li>Simmer shallots, cream, salt, pepper, thyme, garlic (15-20 min)</li>
+                        <li>Blend until smooth</li>
+                        <li>Slice potatoes very thin on mandoline</li>
+                        <li>Layer potatoes in dish, fanning at angle</li>
+                        <li>Pour cream mixture over, cover with foil</li>
+                    </ul>
+                `,
+                timer: 30
+            },
+            {
+                minutesFromStart: 210,
+                title: "Potato Gratin in Oven",
+                duration: "60-75 min",
+                dish: "potatoes",
+                instructions: `
+                    <ul>
+                        <li>Place covered potato gratin in 325°F oven</li>
+                        <li>Bake until tender and creamy</li>
+                    </ul>
+                    <div class="alert">⏰ Set timer for 70 minutes</div>
+                `,
+                timer: 70
+            },
+            {
+                minutesFromStart: 270,
+                title: "Check Prime Rib Temperature",
+                duration: "5 min",
+                dish: "prime-rib",
+                instructions: `
+                    <ul>
+                        <li>Check internal temp: 125°F for medium-rare, 135°F for medium</li>
+                        <li>If ready: Remove, tent with foil, let rest in warm spot</li>
+                        <li>If not ready: Check every 15 minutes</li>
+                    </ul>
+                `,
+                timer: 5
+            },
+            {
+                minutesFromStart: 280,
+                title: "Make Jus & Increase Oven Temp",
+                duration: "30 min",
+                dish: "prime-rib",
+                instructions: `
+                    <ul>
+                        <li><strong>Increase oven to 500-550°F (highest setting)</strong></li>
+                        <li>Strain roasting pan contents into saucepan with shins</li>
+                        <li>Skim fat, bring to boil, simmer until tender (20 min)</li>
+                        <li>Transfer meat to plate, tent with foil</li>
+                        <li>Season jus, stir in butter, keep warm</li>
+                    </ul>
+                `,
+                timer: 30
+            },
+            {
+                minutesFromStart: 285,
+                title: "Stretch & Dimple Focaccia",
+                duration: "15 min",
+                dish: "focaccia",
+                instructions: `
+                    <ul>
+                        <li>Remove dough from fridge (should be doubled in size)</li>
+                        <li>Generously butter your baking pan</li>
+                        <li>Add 1 Tbsp olive oil to center of pan</li>
+                        <li>Deflate and form dough into ball (using fork technique)</li>
+                        <li>Transfer to pan, turn to coat in oil</li>
+                        <li>Let rise in warm spot (near oven is perfect!)</li>
+                    </ul>
+                    <div class="notes">💡 The warm kitchen will help this rise faster</div>
+                `,
+                timer: 15
+            },
+            {
+                minutesFromStart: 320,
+                title: "Potato Gratin - Remove & Cool",
+                duration: "5 min",
+                dish: "potatoes",
+                instructions: `
+                    <ul>
+                        <li>Remove gratin from oven</li>
+                        <li>Let cool slightly</li>
+                        <li>Keep foil on for now</li>
+                    </ul>
+                    <div class="notes">💡 We'll broil with cheese closer to serving time</div>
+                `,
+                timer: 5
+            },
+            {
+                minutesFromStart: 300,
+                title: "Prep Green Beans",
+                duration: "15 min",
+                dish: "green-beans",
+                instructions: `
+                    <ul>
+                        <li>Boil salted water</li>
+                        <li>Blanch green beans until bright green (2 min)</li>
+                        <li>Drain and rinse under cold water</li>
+                        <li>Set aside</li>
+                        <li>Tear mushrooms into large pieces</li>
+                        <li>Slice shallots</li>
+                    </ul>
+                `,
+                timer: 15
+            },
+            {
+                minutesFromStart: 300,
+                title: "Bake Focaccia",
+                duration: "20-30 min",
+                dish: "focaccia",
+                instructions: `
+                    <ul>
+                        <li>Check dough - poke test (should spring back slowly)</li>
+                        <li>Oil hands, stretch to fill pan if needed</li>
+                        <li>Dimple all over aggressively</li>
+                        <li>Drizzle with 1 Tbsp olive oil, sprinkle with flaky salt</li>
+                        <li><strong>Bake at 450°F until golden brown (20-30 min)</strong></li>
+                    </ul>
+                    <div class="alert">⏰ Set timer for 25 minutes, check at 20</div>
+                `,
+                timer: 25
+            },
+            {
+                minutesFromStart: 300,
+                title: "Cook Green Beans & Mushrooms",
+                duration: "20 min",
+                dish: "green-beans",
+                instructions: `
+                    <ul>
+                        <li>Fry shallots in oil until crispy (6-8 min), drain, salt immediately</li>
+                        <li>Add mushrooms to same pan, cook until softened (4 min)</li>
+                        <li>Season and brown (4 min more)</li>
+                        <li>Add butter, green beans, salt - brown butter (5 min)</li>
+                        <li>Add vinegar and pepper (1 min)</li>
+                        <li>Transfer to platter</li>
+                    </ul>
+                `,
+                timer: 20
+            },
+            {
+                minutesFromStart: 310,
+                title: "Broil Potato Gratin",
+                duration: "5-10 min",
+                dish: "potatoes",
+                instructions: `
+                    <ul>
+                        <li>Move rack to highest position</li>
+                        <li>Heat broiler</li>
+                        <li>Remove foil from gratin</li>
+                        <li>Top with Gruyère and Parmesan</li>
+                        <li>Broil until bubbling and golden (5-10 min)</li>
+                        <li>Top with fresh thyme</li>
+                    </ul>
+                    <div class="alert">🔥 Watch carefully - broilers work fast!</div>
+                `,
+                timer: 10
+            },
+            {
+                minutesFromStart: 320,
+                title: "Final Prime Rib Roast & Focaccia Finish",
+                duration: "10 min",
+                dish: "prime-rib",
+                instructions: `
+                    <ul>
+                        <li><strong>Place prime rib back in 500-550°F oven (6-10 min)</strong></li>
+                        <li><strong>Focaccia:</strong> Melt butter, grate garlic, toast (30-45 sec)</li>
+                        <li>Brush garlic butter all over focaccia</li>
+                        <li>Slice focaccia</li>
+                    </ul>
+                `,
+                timer: 10
+            },
+            {
+                minutesFromStart: 330,
+                title: "Carve & Serve!",
+                duration: "",
+                dish: "prime-rib",
+                instructions: `
+                    <ul>
+                        <li>Remove prime rib from oven</li>
+                        <li>Carve immediately</li>
+                        <li>Top green beans with Parmesan and crispy shallots</li>
+                        <li>Serve everything hot!</li>
+                        <li>Pass jus and shin/oxtail meat at table</li>
+                    </ul>
+                    <div class="notes">🎉 Merry Christmas! Enjoy your feast!</div>
+                `,
+                timer: 0
+            }
+        ];
+
+        let tasks = [];
+        let timers = {};
+        let completedTasks = new Set();
+        let actualStartTimes = {}; // Track when tasks actually started
+
+        function parseTimeInput(timeString) {
+            const [hours, minutes] = timeString.split(':').map(Number);
+            const date = new Date();
+            date.setHours(hours, minutes, 0, 0);
+            return date;
+        }
+
+        function formatTimeDisplay(date) {
+            if (!date || !(date instanceof Date) || isNaN(date.getTime())) {
+                return 'Invalid Time';
+            }
+            return date.toLocaleTimeString('en-US', { 
+                hour: 'numeric', 
+                minute: '2-digit',
+                hour12: true 
+            });
+        }
+
+        function calculateTasks(cookingStartTime) {
+            const startDate = parseTimeInput(cookingStartTime);
+            let allTasks = [];
+            
+            // Add fixed time tasks
+            fixedTasks.forEach(template => {
+                const taskDate = parseTimeInput(template.fixedTime);
+                allTasks.push({
+                    time: formatTimeDisplay(taskDate),
+                    timeDate: taskDate,
+                    title: template.title,
+                    duration: template.duration,
+                    dish: template.dish,
+                    instructions: template.instructions,
+                    timer: template.timer,
+                    isFixed: true
+                });
+            });
+            
+            // Add flexible cooking tasks
+            cookingTaskTemplates.forEach(template => {
+                const taskDate = new Date(startDate.getTime() + (template.minutesFromStart * 60000));
+                allTasks.push({
+                    time: formatTimeDisplay(taskDate),
+                    timeDate: taskDate,
+                    title: template.title,
+                    duration: template.duration,
+                    dish: template.dish,
+                    instructions: template.instructions,
+                    timer: template.timer,
+                    isFixed: false,
+                    minutesFromStart: template.minutesFromStart
+                });
+            });
+            
+            // Sort all tasks by time
+            allTasks.sort((a, b) => a.timeDate.getTime() - b.timeDate.getTime());
+            
+            return allTasks;
+        }
+
+        function recalculateSchedule() {
+            const cookingStartTime = document.getElementById('startTime').value;
+            tasks = calculateTasks(cookingStartTime);
+            
+            // Calculate finish time from last task
+            const lastTask = tasks[tasks.length - 1];
+            document.getElementById('displayFinishTime').textContent = formatTimeDisplay(lastTask.timeDate);
+            document.getElementById('displayStartTime').textContent = formatTimeDisplay(parseTimeInput(cookingStartTime));
+            
+            // Clear timers and reset completed tasks
+            Object.values(timers).forEach(timer => {
+                if (timer.interval) clearInterval(timer.interval);
+            });
+            timers = {};
+            completedTasks.clear();
+            actualStartTimes = {}; // Clear actual start times on reschedule
+            
+            renderTimeline();
+        }
+
+        function updateCurrentTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = 
+                now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        }
+
+        function updateProgress() {
+            const progress = (completedTasks.size / tasks.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function formatTime(seconds) {
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = seconds % 60;
+            
+            if (hrs > 0) {
+                return `${hrs}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer(index) {
+            if (timers[index]) {
+                clearInterval(timers[index].interval);
+            }
+
+            const task = tasks[index];
+            let timeLeft = task.timer * 60;
+            
+            // Record actual start time if not already recorded
+            if (!actualStartTimes[index]) {
+                const now = new Date();
+                actualStartTimes[index] = now;
+                renderTimeline(); // Re-render to show the start time
+            }
+
+            timers[index] = {
+                timeLeft: timeLeft,
+                running: true,
+                interval: setInterval(() => {
+                    if (timers[index].running && timers[index].timeLeft > 0) {
+                        timers[index].timeLeft--;
+                        updateTimerDisplay(index);
+
+                        if (timers[index].timeLeft === 0) {
+                            clearInterval(timers[index].interval);
+                            playAlert();
+                            alert(`⏰ Timer complete for: ${task.title}`);
+                        }
+                    }
+                }, 1000)
+            };
+
+            updateTimerDisplay(index);
+        }
+
+        function pauseTimer(index) {
+            if (timers[index]) {
+                timers[index].running = false;
+            }
+        }
+
+        function resetTimer(index) {
+            if (timers[index]) {
+                clearInterval(timers[index].interval);
+                delete timers[index];
+            }
+            updateTimerDisplay(index);
+        }
+
+        function updateTimerDisplay(index) {
+            const display = document.getElementById(`timer-${index}`);
+            if (display) {
+                if (timers[index]) {
+                    display.textContent = formatTime(timers[index].timeLeft);
+                } else {
+                    display.textContent = formatTime(tasks[index].timer * 60);
+                }
+            }
+        }
+
+        function playAlert() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        function updateActualStartTime(index, timeString) {
+            const [hours, minutes] = timeString.split(':').map(Number);
+            const date = new Date();
+            date.setHours(hours, minutes, 0, 0);
+            actualStartTimes[index] = date;
+            renderTimeline();
+        }
+
+        function rescheduleFromTask(index) {
+            try {
+                const task = tasks[index];
+                if (!actualStartTimes[index]) {
+                    alert('Please start this task first or set an actual start time!');
+                    return;
+                }
+                
+                // Only reschedule non-fixed tasks
+                if (task.isFixed) {
+                    alert('Cannot reschedule from a fixed-time task!');
+                    return;
+                }
+                
+                // Check if task has minutesFromStart property
+                if (task.minutesFromStart === undefined) {
+                    alert('Cannot reschedule this task! Missing minutesFromStart property.');
+                    return;
+                }
+                
+                // Calculate new cooking start time based on actual start of this task
+                const actualStart = actualStartTimes[index];
+                if (!(actualStart instanceof Date) || isNaN(actualStart.getTime())) {
+                    alert('Invalid actual start time!');
+                    return;
+                }
+                
+                const newCookingStart = new Date(actualStart.getTime() - (task.minutesFromStart * 60000));
+                
+                // Update the start time input
+                const hours = String(newCookingStart.getHours()).padStart(2, '0');
+                const minutes = String(newCookingStart.getMinutes()).padStart(2, '0');
+                document.getElementById('startTime').value = `${hours}:${minutes}`;
+                
+                // Recalculate schedule (this clears actualStartTimes!)
+                recalculateSchedule();
+                
+                // Show confirmation - use the saved actualStart value since actualStartTimes was just cleared
+                const actualTimeStr = formatTimeDisplay(actualStart);
+                alert('✅ Schedule adjusted! All tasks rescheduled based on your actual start time of ' + actualTimeStr);
+            } catch (error) {
+                console.error('Error in rescheduleFromTask:', error);
+                alert('Error rescheduling: ' + error.message);
+            }
+        }
+
+        function completeTask(index) {
+            completedTasks.add(index);
+            if (timers[index]) {
+                clearInterval(timers[index].interval);
+            }
+            renderTimeline();
+        }
+
+        function isTaskActive(index) {
+            const now = new Date();
+            const taskDate = tasks[index].timeDate;
+            const nextTaskDate = index < tasks.length - 1 ? tasks[index + 1].timeDate : new Date(taskDate.getTime() + 3600000);
+
+            return now >= taskDate && now < nextTaskDate && !completedTasks.has(index);
+        }
+
+        function renderTimeline() {
+            const timeline = document.getElementById('timeline');
+            timeline.innerHTML = tasks.map((task, index) => {
+                const isCompleted = completedTasks.has(index);
+                const isActive = isTaskActive(index);
+                const dishClass = `label-${task.dish}`;
+                const hasActualStart = actualStartTimes[index] && actualStartTimes[index] instanceof Date;
+                
+                let actualStartTime = null;
+                let actualStartInputValue = '';
+                let timeDiff = '';
+                
+                if (hasActualStart) {
+                    actualStartTime = formatTimeDisplay(actualStartTimes[index]);
+                    const hours = String(actualStartTimes[index].getHours()).padStart(2, '0');
+                    const minutes = String(actualStartTimes[index].getMinutes()).padStart(2, '0');
+                    actualStartInputValue = `${hours}:${minutes}`;
+                    
+                    // Calculate time difference if started
+                    const diffMinutes = Math.round((actualStartTimes[index] - task.timeDate) / 60000);
+                    if (diffMinutes > 0) {
+                        timeDiff = `<span style="color: #ff6b6b; font-weight: bold;">(${diffMinutes} min late)</span>`;
+                    } else if (diffMinutes < 0) {
+                        timeDiff = `<span style="color: #51cf66; font-weight: bold;">(${Math.abs(diffMinutes)} min early)</span>`;
+                    } else {
+                        timeDiff = `<span style="color: #51cf66; font-weight: bold;">(on time!)</span>`;
+                    }
+                }
+                
+                const scheduledTime = task.time;
+
+                return `
+                    <div class="task ${isCompleted ? 'completed' : ''} ${isActive ? 'active' : ''} ${task.isFixed ? 'fixed' : ''}" id="task-${index}">
+                        <div class="task-header">
+                            <div class="task-time">${scheduledTime}${task.isFixed ? ' 🔒' : ''}</div>
+                            <div class="task-title">
+                                ${task.title}
+                                <span class="dish-label ${dishClass}">${task.dish.replace('-', ' ')}</span>
+                            </div>
+                            ${task.duration ? `<div class="task-duration">${task.duration}</div>` : ''}
+                        </div>
+                        ${hasActualStart ? `
+                            <div style="background: rgba(255, 215, 0, 0.2); padding: 10px; border-radius: 5px; margin-top: 10px;">
+                                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                                    <strong>Actual Start:</strong>
+                                    <input type="time" value="${actualStartInputValue}" 
+                                           onchange="updateActualStartTime(${index}, this.value)"
+                                           style="padding: 5px; border-radius: 3px; border: none; background: rgba(255,255,255,0.9); color: #1a4d2e;">
+                                    <span>${actualStartTime} ${timeDiff}</span>
+                                    ${!task.isFixed ? `<button onclick="rescheduleFromTask(${index})" style="padding: 8px 15px; font-size: 0.9em; background: #ff9800;">📅 Reschedule from Here</button>` : ''}
+                                </div>
+                            </div>
+                        ` : ''}
+                        <div class="task-content">
+                            ${task.instructions}
+                            ${task.timer > 0 ? `
+                                <div class="timer-section">
+                                    <div class="timer-display" id="timer-${index}">${formatTime(task.timer * 60)}</div>
+                                    <div class="timer-controls">
+                                        <button onclick="startTimer(${index})">▶ Start</button>
+                                        <button onclick="pauseTimer(${index})">⏸ Pause</button>
+                                        <button onclick="resetTimer(${index})">↻ Reset</button>
+                                        <button class="complete-btn" onclick="completeTask(${index})">✓ Complete</button>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="timer-controls" style="margin-top: 15px;">
+                                    ${!hasActualStart ? `<button onclick="startTimer(${index})" style="background: #2196F3;">⏱ Mark Started</button>` : ''}
+                                    <button class="complete-btn" onclick="completeTask(${index})">✓ Complete</button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateProgress();
+        }
+
+        // Initialize
+        tasks = calculateTasks('12:00');
+        updateCurrentTime();
+        setInterval(updateCurrentTime, 1000);
+        setInterval(renderTimeline, 60000);
+        renderTimeline();
+    </script>
+</body>
+</html>
